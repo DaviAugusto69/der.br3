@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Projeto>
+  <Modelo nome="DER_EvenINF" tipo="Conceitual">
+
+    <Entidade nome="ALUNO" x="200.0" y="250.0">
+      <Atributo nome="matricula" identificador="true" x="200.0" y="120.0"/>
+      <Atributo nome="nome" identificador="false" x="70.0" y="180.0"/>
+    </Entidade>
+
+    <Entidade nome="EVENTO" x="700.0" y="250.0">
+      <Atributo nome="codigo" identificador="true" x="700.0" y="100.0"/>
+      <Atributo nome="data" identificador="false" x="830.0" y="130.0"/>
+      <Atributo nome="local" identificador="false" x="890.0" y="200.0"/>
+      <Atributo nome="horario_inicial" identificador="false" x="900.0" y="250.0"/>
+      <Atributo nome="horario_final" identificador="false" x="900.0" y="310.0"/>
+      <Atributo nome="tipo" identificador="false" x="860.0" y="360.0"/>
+      <Atributo nome="carga_horaria" identificador="false" x="810.0" y="400.0"/>
+    </Entidade>
+
+    <Entidade nome="MINISTRANTE" x="200.0" y="570.0">
+      <Atributo nome="CPF" identificador="true" x="80.0" y="460.0"/>
+      <Atributo nome="nome" identificador="false" x="50.0" y="520.0"/>
+      <Atributo nome="telefone_fixo" identificador="false" x="30.0" y="580.0"/>
+      <Atributo nome="telefone_movel" identificador="false" x="40.0" y="640.0"/>
+      <Atributo nome="titulacao" identificador="false" x="120.0" y="690.0"/>
+      <AtributoComposto nome="endereco" identificador="false" x="300.0" y="690.0">
+        <Atributo nome="logradouro" identificador="false" x="140.0" y="790.0"/>
+        <Atributo nome="numero" identificador="false" x="240.0" y="810.0"/>
+        <Atributo nome="bairro" identificador="false" x="340.0" y="810.0"/>
+        <Atributo nome="cidade" identificador="false" x="430.0" y="790.0"/>
+        <Atributo nome="UF" identificador="false" x="510.0" y="770.0"/>
+      </AtributoComposto>
+    </Entidade>
+
+    <Entidade nome="EMPRESA" x="700.0" y="570.0">
+      <Atributo nome="CNPJ" identificador="true" x="560.0" y="460.0"/>
+      <Atributo nome="nome" identificador="false" x="700.0" y="450.0"/>
+      <Atributo nome="telefone_fixo" identificador="false" x="840.0" y="460.0"/>
+    </Entidade>
+
+    <Relacionamento nome="INSCREVE-SE" x="450.0" y="250.0">
+      <EntidadeRelacionada nome="ALUNO" cardMin="1" cardMax="N"/>
+      <EntidadeRelacionada nome="EVENTO" cardMin="1" cardMax="25"/>
+    </Relacionamento>
+
+    <Relacionamento nome="PARTICIPA" x="450.0" y="420.0">
+      <EntidadeRelacionada nome="ALUNO" cardMin="0" cardMax="N"/>
+      <EntidadeRelacionada nome="EVENTO" cardMin="1" cardMax="N"/>
+    </Relacionamento>
+
+    <Relacionamento nome="MINISTRA" x="450.0" y="570.0">
+      <EntidadeRelacionada nome="MINISTRANTE" cardMin="1" cardMax="N"/>
+      <EntidadeRelacionada nome="EVENTO" cardMin="1" cardMax="1"/>
+    </Relacionamento>
+
+    <Relacionamento nome="TRABALHA-EM" x="450.0" y="760.0">
+      <EntidadeRelacionada nome="MINISTRANTE" cardMin="1" cardMax="N"/>
+      <EntidadeRelacionada nome="EMPRESA" cardMin="1" cardMax="N"/>
+      <Atributo nome="data_admissao" identificador="false" x="310.0" y="860.0"/>
+      <Atributo nome="data_demissao" identificador="false" x="590.0" y="860.0"/>
+    </Relacionamento>
+
+  </Modelo>
+</Projeto>
